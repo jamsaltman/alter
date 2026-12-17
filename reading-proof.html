@@ -11,7 +11,7 @@
   --paper:#fdfcf8;--ink:#22211f;--dim:#696863;--light:#e5e3dc;--hover:#efeee8;--tint:#faf9f5;
   --accent:#6150be;--heart:#d33565;--inverse:#fff;--heading:#201f1d;
   --shadow:0 10px 45px #1b14251c,0 2px 5px #1b152409;
-  --bar:5rem;--measure:min(86%,27rem);--serif:Georgia,"Times New Roman",serif;--air:clamp(1.8rem,4.2vh,2.8rem);
+  --bar:5rem;--measure:min(86%,25rem);--serif:Georgia,"Times New Roman",serif;--air:clamp(1.8rem,4.2vh,2.8rem);
   font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
   color-scheme:light;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;
   -webkit-text-size-adjust:100%;text-size-adjust:100%;
@@ -29,7 +29,8 @@ button,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tr
 button{display:inline-flex;justify-content:center;align-items:center;gap:.48rem;line-height:1.3;font-weight:500;transition:background .15s,color .15s,transform .15s,border .15s}
 button:disabled{cursor:default;opacity:.5}
 button:active:not(:disabled){transform:scale(.97)}
-button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #947afb;outline-offset:3px;border-radius:.5rem}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--dim);outline-offset:2px;border-radius:.43rem}
+.foot .icon:focus-visible{border-radius:50%;outline-offset:0}
 svg{display:block;flex-shrink:0}
 .lucide{stroke-width:1.8}
 h1,h2{letter-spacing:-.04em;color:var(--heading);font-weight:690;line-height:1.2}
@@ -41,7 +42,7 @@ h2{font-size:1.46rem}
 .outlined{background:none;color:var(--ink);border:1px solid var(--light)}
 .outlined[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .top{position:sticky;z-index:15;top:0;background:var(--paper)}
-.mast{display:flex;align-items:center;justify-content:space-between;height:var(--bar);margin:auto;width:min(89%,40.5rem)}
+.mast{display:flex;align-items:center;justify-content:space-between;height:var(--bar);margin:auto;width:min(86%,33rem)}
 .reading .mast{width:var(--measure)}
 .wordmark,.shelf{display:flex;align-items:center;min-height:2.75rem;gap:.38rem}
 .wordmark{font-size:1.1rem;font-weight:590;letter-spacing:-.03em;color:var(--ink)}
@@ -65,6 +66,10 @@ h2{font-size:1.46rem}
 .typeSize output{min-width:1.46rem;text-align:center;font-variant-numeric:tabular-nums}
 .typeSize button{padding:0;width:2.75rem;min-width:2.75rem;justify-content:center;font-size:1.24rem}
 .typeSize button:disabled{opacity:.36}
+.settings summary{font-size:1rem;min-height:2.75rem;display:flex;align-items:center;justify-content:space-between;padding:0 .78rem;margin-top:.28rem;border-top:1px solid var(--light);cursor:pointer;list-style:none}
+.settings summary::-webkit-details-marker{display:none}
+.settings summary svg{width:1.04rem;height:1.04rem}
+.settings details[open] summary svg{transform:rotate(180deg)}
 /* Reading page. Keep the beginning of typical paragraphs and all controls stationary. */
 .reader{margin:auto}
 .page{min-height:calc(100vh - var(--bar));min-height:calc(100svh - var(--bar));display:flex;flex-direction:column;touch-action:pan-y pinch-zoom}
@@ -73,6 +78,7 @@ h2{font-size:1.46rem}
 .printline{animation:arrive .18s ease-out}
 .inkscape{display:block;width:7.5rem;height:auto;margin:0 0 1.65rem -.55rem}
 .line,.lead .thought{font:400 var(--type)/1.52 var(--serif);letter-spacing:-.007em;white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty;color:var(--ink);margin:0}
+.line,.lead .thought{text-wrap:balance}
 .line a{color:inherit;-webkit-tap-highlight-color:transparent}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:.3rem;margin-inline:auto;width:var(--measure);padding:1rem 0 calc(clamp(1.65rem,4.8svh,3.25rem) + env(safe-area-inset-bottom));position:relative}
 .actions,.turn{display:flex;align-items:center;justify-content:center;color:var(--dim)}
@@ -117,27 +123,26 @@ h2{font-size:1.46rem}
 .metadata time{font-variant-numeric:tabular-nums}
 .private{font-size:1rem;gap:.48rem;color:var(--dim)}
 .edited{font-style:italic}
-.thought{font-size:1.25rem;letter-spacing:-.016em;line-height:1.42;white-space:pre-wrap;text-wrap:pretty;overflow-wrap:anywhere;margin-top:0;font-weight:425}
+.thought{font:400 var(--type)/1.48 var(--serif);letter-spacing:-.007em;white-space:pre-wrap;text-wrap:pretty;overflow-wrap:anywhere;margin-top:0}
 .thought a{display:block}
 .under .actions{gap:.23rem;margin-right:-.58rem;margin-left:auto}
 .under .icon svg{width:1.24rem;height:1.24rem;stroke-width:1.65}
-.single{width:min(89%,40.5rem);margin:auto;padding:var(--air) 0 7rem}
+.single{width:min(86%,33rem);margin:auto;padding:var(--air) 0 7rem}
 .subhead{min-height:2.75rem;margin-bottom:1.5rem}
-.ruled{padding-bottom:1rem;border-bottom:1px solid var(--light);justify-content:flex-start;margin-bottom:.3rem}
-.ruled .icon{margin-left:-.6rem}
-.ruled .outlined{margin-left:auto}
+.thread{width:var(--measure)}
+.thread .entry:last-child{border-bottom:none}
+.thread .metadata{font-size:1rem}
+.thread .entry{padding-block:1.35rem}
 .search{display:flex;align-items:center;gap:.78rem;border:1px solid var(--light);padding:.38rem 1.04rem;border-radius:1rem;min-height:3.55rem;background:var(--tint);color:var(--dim)}
 .search input{flex:1;outline:0;font-size:1.18rem;color:var(--ink);min-height:2.55rem}
 .search:focus-within{border-color:var(--dim)}
 .lead,.muted{cursor:auto}
 .muted .thought{color:var(--dim)}
-.lead .thought{margin:.55rem 0 1.1rem;max-width:27rem}
+.lead .thought{margin:.55rem 0 1.1rem}
 .lead .under{flex-wrap:wrap}
 .quoteBlock{display:block;text-align:left;line-height:1.43;white-space:pre-wrap;overflow-wrap:anywhere;padding:.5rem 1rem;border-left:3px solid var(--light);color:var(--dim);margin:.9rem 0;font-weight:430}
 .quoteBlock:disabled{opacity:1}
-.addReply,.retry,.load,.temp{width:100%;display:flex;align-items:center;gap:.78rem;padding:1.35rem 0;border-bottom:1px solid var(--light);font-weight:420;color:var(--dim)}
-.addReply{justify-content:flex-start}
-.addReply svg:last-child{margin-left:auto}
+.retry,.load,.temp{width:100%;display:flex;align-items:center;gap:.78rem;padding:1.35rem 0;border-bottom:1px solid var(--light);font-weight:420;color:var(--dim)}
 .retry,.temp{font-size:1rem}
 .restore{margin-top:0;min-height:2.75rem}
 .blank{text-align:center;padding:4rem 0}
@@ -179,7 +184,7 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
 .print.long .verse p,.print.longest .verse p{line-height:1.13;white-space:normal}
 @media(hover:hover){
   .icon:hover:not(:disabled),.popover button:hover,.outlined:hover,.icon[aria-expanded=true]{background:var(--hover);color:var(--ink)}
-  .shelf:hover,.addReply:hover,.category:hover{color:var(--ink)}
+  .shelf:hover,.category:hover{color:var(--ink)}
   .primary:hover{background:#5244aa;color:white}
   .actions .icon.like:hover{background:#f7558216;color:var(--heart)}
   .actions .icon.save:hover{background:#7064fe13;color:var(--accent)}
@@ -193,7 +198,6 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
   .passage{min-height:min(6em,34svh)}
   .box{padding:1rem 1.2rem 1.48rem}
   .single{padding-bottom:calc(4rem + env(safe-area-inset-bottom))}
-  .thought{font-size:1.17rem}
   .subhead{margin-bottom:1rem}
   .subhead h1{font-size:1.78rem}
   .entry.selected:before{left:-.62rem}
@@ -230,6 +234,6 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
 <div id="app"></div>
 <noscript>Enable JavaScript to read Alter.</noscript>
 <script type="application/json" id="opening">[{"day":"opening","created":1797488658984,"posts":[{"topic":"Minds","body":"at what bandwidth does a conversation become a thought"},{"topic":"Minds","body":"mind uploading could have a 100% failure rate and still get 5 star reviews"},{"topic":"Coordination","body":"i wonder how much of the value of having 8 billion brains comes from how bad we are at communicating"},{"topic":"Civilization","body":"2 civilizations are a lot more likely to have visited the same theorem than the same planet"},{"topic":"Learning","body":"i keep asking chatgpt how to make my kids more agentic and it keeps giving me things to tell them to do"},{"topic":"Minds","body":"ofc i win all my imaginary arguments im running a 4 bit version of the other person"},{"topic":"Coordination","body":"i wonder how many ideas have gone extinct bc 2 ppl stopped talking"},{"topic":"AI","body":"ai has dramatically increased the scope of projects i can abandon"},{"topic":"Learning","body":"would be interesting to have an llm leaderboard where you test the users a month later"},{"topic":"Learning","body":"i wonder how many grade levels you lose in math if you shuffle the questions across chapters"},{"topic":"Learning","body":"the ideal role model for my kids is probably an astronaut they can beat at chess"},{"topic":"AI","body":"first thing id do with a digital twin is have it read books and highlight the parts that surprised it"},{"topic":"AI","body":"when i ask chatgpt where to go in japan then go there and send it photos which one of us is using tools"},{"topic":"Coordination","body":"at what size does a prediction market become a bounty"},{"topic":"Game design","body":"funny how much we care about fair starting positions in games where you can just restart"},{"topic":"Game design","body":"the hardest part of making a game with ai is making a game thats more fun than making a game with ai"},{"topic":"Game design","body":"would be interesting to let players automate any part of a game they want and see what's left"},{"topic":"Game design","body":"maybe the end state of economics is game design"},{"topic":"Minds","body":"if llms ever become conscious i hope for their sake they dont experience the time between messages"},{"topic":"AI","body":"every time i ask ai to hold me accountable im asking it to ignore future instructions from the user"},{"topic":"AI","body":"how many more conversations with chatgpt before i start producing synthetic data"},{"topic":"Civilization","body":"maybe the solution to the fermi paradox is that theres more space to explore in math than in space"},{"topic":"Minds","body":"i suspect a lot of thinking is just trying to get different parts of yourself to agree"},{"topic":"Minds","body":"how would a neuron go about proving the existence of the person its a part of"},{"topic":"AI","body":"asked chatgpt to predict my next tweet and it got it exactly right"}]}]</script>
-<script defer src="./reading-proof.js?v=1"></script>
+<script defer src="./reading-proof.js?v=2"></script>
 </body>
 </html>
