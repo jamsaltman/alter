@@ -11,7 +11,7 @@
   --paper:#fff;--ink:#1c1b21;--dim:#686970;--light:#e7e6ea;--hover:#f4f4f6;--tint:#f7f7f9;
   --accent:#6150be;--heart:#d33565;--inverse:#fff;--heading:#17161c;
   --shadow:0 10px 45px #1b14251c,0 2px 5px #1b152409;
-  --bar:5.25rem;--air:clamp(2rem,4.5vh,3.2rem);
+  --bar:4.65rem;--air:clamp(1.8rem,4.2vh,2.8rem);
   font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
   color-scheme:light;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;
   -webkit-text-size-adjust:100%;text-size-adjust:100%;
@@ -41,7 +41,7 @@ h2{font-size:1.46rem}
 .outlined{background:none;color:var(--ink);border:1px solid var(--light)}
 .outlined[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .top{position:sticky;top:0;z-index:15;background:var(--paper);border-bottom:1px solid var(--light)}
-.mast,.layout{width:min(90%,71rem);margin:auto}
+.mast{width:min(90%,58rem);margin:auto}
 .mast{height:var(--bar);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .identity,.tools,.wordmark,nav{display:flex;align-items:center}
 .identity{gap:.53rem}
@@ -54,8 +54,8 @@ nav button{height:100%;color:var(--dim);font-size:1.1rem;position:relative;font-
 nav button svg{display:none}
 nav button[aria-current],.tabs button[aria-current]{color:var(--heading);font-weight:650}
 nav button[aria-current]:after,.tabs button[aria-current]:after{content:"";background:var(--ink);position:absolute;height:3px;left:0;right:0;bottom:-1px;border-radius:8px}
-.tools{justify-content:flex-end;gap:1rem;margin-right:-.64rem}
-.noteBtn{gap:.58rem}
+.tools{justify-content:flex-end;gap:.6rem;margin-right:-.64rem}
+.noteBtn{gap:.5rem;font-size:1rem;font-weight:550;padding:0 .94rem;min-height:2.75rem;border:1px solid var(--light);border-radius:2rem}
 .tools .icon svg{width:1.5rem;height:1.5rem}
 .relative{position:relative}
 .popover{z-index:9;position:absolute;right:0;top:calc(100% + .35rem);width:max-content;max-width:min(80vw,21rem);max-height:min(28rem,65dvh);overflow:auto;border:1px solid var(--light);background:var(--paper);color:var(--ink);box-shadow:var(--shadow);border-radius:1rem;text-align:left;padding:.37rem}
@@ -65,8 +65,6 @@ nav button[aria-current]:after,.tabs button[aria-current]:after{content:"";backg
 .popover button .lucide{width:1.2rem;height:1.2rem}
 .popover .check{margin-left:auto;color:var(--dim)}
 .popover hr{border:0;border-top:1px solid var(--light);margin:.34rem .6rem}
-.layout{display:grid;grid-template-columns:42% minmax(0,1fr);gap:7%;padding:var(--air) 0 6rem;align-items:start}
-.layout>aside{position:sticky;top:calc(var(--bar) + var(--air));min-width:0}
 .deck{margin:0 auto;width:100%;max-width:max(22rem,calc((100dvh - var(--bar) - var(--air) - 6.2rem)*.804));container-type:inline-size}
 .print{width:100%;max-width:100%;min-width:0;isolation:isolate;display:flex;flex-direction:column;aspect-ratio:900/1120;justify-content:space-between;position:relative;border-radius:1.6rem;color:white;background:#272354;box-shadow:0 3px 7px #221e360a;overflow:clip;touch-action:pan-y pinch-zoom}
 .landscape,.scrim{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;border-radius:inherit}
@@ -91,35 +89,33 @@ nav button[aria-current]:after,.tabs button[aria-current]:after{content:"";backg
 .pages>span{color:var(--dim);font-variant-numeric:tabular-nums;gap:.5rem;font-size:1rem;margin-right:.55rem}
 .pages b{color:var(--ink);font-weight:550}
 .slash{color:var(--dim);opacity:.68}
-.pages .icon{border:1px solid var(--light);background:var(--paper)}
+.pages .icon{border:1px solid var(--light);background:var(--paper);color:var(--ink)}
 .pages .icon svg{width:1.28rem;height:1.28rem}
 .stream{min-width:0}
 .streamhead,.subhead,.topicrow,.sectionTitle{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
-.streamhead{padding:0 0 .92rem;border-bottom:1px solid var(--light)}
-.order{font-size:1.74rem;gap:.36rem;min-height:2.75rem}
-.order .lucide{stroke-width:2;margin-top:.23rem}
-.filter{min-height:2.75rem;gap:.62rem;font-size:1.03rem;font-weight:510}
-.filter svg:last-child{color:var(--dim)}
-.entry{padding:1.17rem .05rem .96rem;border-bottom:1px solid var(--light);position:relative;scroll-margin:calc(var(--bar) + 1.35rem) 0 5rem;cursor:pointer}
-.entry:not(.lead):not(.muted):before{content:"";position:absolute;inset:0 -.95rem;border-radius:1rem;z-index:-1;transition:background .14s}
+.streamhead{padding:0 0 .72rem;border-bottom:1px solid var(--light)}
+.streamhead h1,.day{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2rem;letter-spacing:-.04em;line-height:1.2}
+.day{padding:2.4rem 0 .95rem;border-bottom:1px solid var(--light)}
+.order{font-size:1.03rem;letter-spacing:-.012em;color:var(--dim);gap:.42rem;min-height:2.75rem;font-weight:500}
+.order .lucide{stroke-width:1.9}
+.entry{padding:1.52rem 0 .82rem;border-bottom:1px solid var(--light);position:relative;scroll-margin:calc(var(--bar) + 1.35rem) 0 5rem;cursor:pointer}
 .entry:has(.popover){z-index:6}
-.entry.selected:before,.entry.selected{background:var(--tint)}
-.entry.selected{box-shadow:inset .19rem 0 var(--accent);padding-inline:.82rem}
-.print.selected{outline:3px solid #9f81f9;outline-offset:4px}
-.posthead,.posttype,.actions,.private,.restore{display:flex;align-items:center}
-.posthead{color:var(--dim);font-size:1rem;gap:.55rem;min-height:2.1rem}
-.posthead time{letter-spacing:-.008em}
-.posttype{color:var(--ink);font-weight:620;gap:.6rem;font-size:1.06rem;letter-spacing:-.015em;min-height:2.52rem;margin-block:-.25rem;text-align:left}
-.posttype .sigil{width:1.58rem;height:1.58rem}
-.sep{font-weight:560}
-.edited{font-style:italic}
+.entry.selected:before{content:"";position:absolute;inset:1.5rem auto 1.5rem -.83rem;border-radius:2rem;background:var(--accent);width:3px}
+.under,.metadata,.posttype,.actions,.private,.restore{display:flex;align-items:center}
+.under{justify-content:space-between;gap:.45rem;margin-top:.38rem;color:var(--dim);font-size:1rem}
+.metadata{flex-wrap:wrap;min-width:0;column-gap:.8rem;line-height:1.3}
+.metadata time{font-variant-numeric:tabular-nums}
+.posttype{justify-content:flex-start;text-align:left;color:var(--dim);font-size:1rem;gap:.46rem;letter-spacing:-.008em;font-weight:500;min-height:2.75rem;overflow-wrap:anywhere}
+.posttype .sigil{width:1.25rem;height:1.25rem}
 .private{font-size:1rem;gap:.48rem;color:var(--dim)}
-.more{margin-left:auto;margin-right:-.65rem;align-self:start}
-.more>.icon{color:var(--dim);margin-block:-.35rem}
-.more>.icon svg{width:1.35rem;height:1.35rem}
-.thought{font-size:1.25rem;letter-spacing:-.016em;line-height:1.42;white-space:pre-wrap;text-wrap:pretty;overflow-wrap:anywhere;margin-top:.47rem;font-weight:425}
+.edited{font-style:italic}
+.under .postMenu{max-height:min(27rem,var(--room,25rem));overflow-y:auto;overscroll-behavior:contain}
+.thought{font-size:1.25rem;letter-spacing:-.016em;line-height:1.42;white-space:pre-wrap;text-wrap:pretty;overflow-wrap:anywhere;margin-top:0;font-weight:425}
 .thought a{display:block}
-.actions{gap:1.05rem;color:var(--dim);margin:.57rem -.66rem -.3rem}
+.actions{gap:.34rem;color:var(--dim);margin:0 -.7rem 0 0;flex-shrink:0}
+.under .actions .icon svg{width:1.2rem;height:1.2rem;stroke-width:1.72}
+.under .icon:not([aria-pressed=true]):not(:hover):not(:focus-visible){color:#74747c}
+.dark .under .icon:not([aria-pressed=true]):not(:hover):not(:focus-visible){color:#a4a3af}
 .actions .icon{min-width:2.75rem;width:auto;padding:0 .63rem;font-size:1rem}
 .actions .icon>svg{width:1.28rem;height:1.28rem;stroke-width:1.8}
 .share{margin-left:auto}
@@ -133,7 +129,7 @@ nav button[aria-current]:after,.tabs button[aria-current]:after{content:"";backg
 @keyframes enter{from{opacity:.35;transform:translateX(7px)}}
 .verse{animation:enter .36s ease-out}
 .popover,.box,.toast{animation:show .16s ease-out}
-.single{width:min(90%,42rem);margin:auto;padding:var(--air) 0 7rem}
+.single{width:min(89%,40.5rem);margin:auto;padding:var(--air) 0 7rem}
 .subhead{min-height:2.75rem;margin-bottom:1.5rem}
 .ruled{padding-bottom:1rem;border-bottom:1px solid var(--light);justify-content:flex-start;margin-bottom:.3rem}
 .ruled .icon{margin-left:-.6rem}
@@ -152,14 +148,14 @@ nav button[aria-current]:after,.tabs button[aria-current]:after{content:"";backg
 .lead,.muted{cursor:auto}
 .muted .thought{color:var(--dim)}
 .lead .thought{font-size:clamp(1.75rem,4.3vw,2.45rem);font-family:Georgia,serif;letter-spacing:-.031em;line-height:1.21;margin:1.1rem 0}
-.lead .posthead{flex-wrap:wrap}
+.lead .under{flex-wrap:wrap}
 .quoteBlock{display:block;text-align:left;line-height:1.43;white-space:pre-wrap;overflow-wrap:anywhere;padding:.5rem 1rem;border-left:3px solid var(--light);color:var(--dim);margin:.9rem 0;font-weight:430}
 .quoteBlock:disabled{opacity:1}
 .addReply,.retry,.load,.temp{width:100%;display:flex;align-items:center;gap:.78rem;padding:1.35rem 0;border-bottom:1px solid var(--light);font-weight:420;color:var(--dim)}
 .addReply{justify-content:flex-start}
 .addReply svg:last-child{margin-left:auto}
 .retry,.temp{font-size:1rem}
-.restore{margin-top:1.2rem;min-height:2.75rem}
+.restore{margin-top:0;min-height:2.75rem}
 .blank{text-align:center;padding:4rem 0}
 .blank p{margin-bottom:1.25rem;font-size:1.2rem}
 .dialoghead,.boxhead,.shortcuts>div,.composeFooter,.composeFooter span{display:flex;align-items:center;gap:.6rem}
@@ -183,10 +179,9 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
 .immersive .pager,.immersive .pages span,.immersive .pages b{color:#fff}
 .immersive .deck{max-width:none}
 @media(hover:hover){
-  .icon:hover,.popover button:hover,.outlined:hover,.icon[aria-expanded=true]{background:var(--hover);color:var(--ink)}
+  .icon:hover,.noteBtn:hover,.popover button:hover,.outlined:hover,.icon[aria-expanded=true]{background:var(--hover);color:var(--ink)}
   .primary:hover{background:#5244aa;color:white}
-  .posttype:hover,.random:hover,.filter:hover,.order:hover,.tabs button:hover,.addReply:hover,nav button:hover{color:var(--accent)}
-  .entry:not(.lead):not(.muted):hover:before{background:var(--tint)}
+  .posttype:hover,.random:hover,.order:hover,.tabs button:hover,.addReply:hover,nav button:hover{color:var(--accent)}
   .like:hover{background:#f7558216;color:var(--heart)}
   .save:hover{background:#7064fe13;color:var(--accent)}
   .print .icon:hover,.print .icon[aria-expanded=true]{background:#ffffff24;color:#fff}
@@ -194,8 +189,7 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
 }
 
 @media(max-width:69rem){
-  .mast,.layout{width:92%}
-  .layout{gap:5%;grid-template-columns:42% minmax(0,1fr)}
+  .mast{width:92%}
   .tools{gap:.48rem}
   nav{gap:1.5rem}
   .deck{max-width:100%}
@@ -203,25 +197,22 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
   .tools .noteBtn{padding:.58rem 1rem}
 }
 @media(max-height:42rem) and (min-width:53.01rem){
-  .layout>aside{position:static}
   .deck{max-width:25rem}
   :root{--air:1.6rem;--bar:4.35rem}
 }
 @media(max-width:53rem){
   :root{--air:1.3rem;--bar:4.35rem}
-  .mast,.layout,.single{width:min(91%,36rem)}
+  .mast,.single{width:min(90%,38rem)}
   .mast{display:flex;justify-content:space-between}
   .tools {gap:.4rem}
   .wordmark{font-size:1.83rem;gap:.38rem}
   .wordmark svg{width:2rem;height:2rem}
-  .layout{display:block}
-  .layout>aside{position:static}
   .deck{max-width:min(100%,26rem)}
   .print{border-radius:1.28rem}
-  .streamhead{padding:.15rem 0 .7rem}
-  .order{font-size:1.52rem}
+  .streamhead{padding:0 0 .48rem}
+  .streamhead h1,.day{font-size:1.77rem}
   .pager{padding:.72rem 0 1rem}
-  .actions{gap:.88rem}
+  .actions{gap:.17rem}
   .print .onPrint{gap:.55rem}
   .thought{font-size:1.18rem}
   .tabs{gap:0 1rem}
@@ -232,8 +223,8 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
   .printHead{margin-top:3.55cqw}
   .verse{inset-inline:7.3cqw}
   .printTitle{font-size:1rem}
-  .entry{padding-top:1.03rem}
-  .entry:not(.lead):not(.muted):before{inset:0 -.63rem}
+  .entry{padding-top:1.32rem;padding-bottom:.61rem}
+  .entry.selected:before{left:-.62rem}
   nav{position:fixed;bottom:0;left:0;right:0;display:flex;width:100%;border-top:1px solid var(--light);height:auto;background:var(--paper);padding:.44rem max(0px,calc((100vw - 35rem)/2)) calc(.4rem + env(safe-area-inset-bottom));gap:0}
   nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1rem;gap:.19rem;min-height:3.13rem;width:33.333%}
   nav button svg{display:block;width:1.34rem;height:1.34rem}
@@ -242,15 +233,14 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
   nav button[aria-current] svg{stroke-width:2.35}
   .toast{bottom:calc(5rem + env(safe-area-inset-bottom))}
   .box{padding:1rem 1.2rem 1.48rem}
-  .layout,.single{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
-  .layout>aside:has(.popover){position:relative;z-index:8;top:auto}
+  .single{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
   .single .thought{font-size:1.16rem}
   .single .lead .thought{font-size:1.85rem}
   .immersive{width:min(94vw,calc((100dvh - 6rem)*.8))}
 }
 @media(max-width:28.5rem){
   .noteBtn span{display:none}
-  .tools .noteBtn{padding:0;width:2.75rem;border-radius:50%;min-height:2.75rem}
+  .tools .noteBtn{border:none;padding:0;width:2.75rem;border-radius:50%;min-height:2.75rem}
   .tools .noteBtn svg{width:1.28rem;height:1.28rem}
   .print .onPrint{margin-inline:4cqw}
   .print .actions .icon>svg{width:1.32rem;height:1.32rem}
@@ -261,13 +251,10 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
   .pages>span{gap:.38rem}
   .composeFooter{gap:.45rem}
   .composeFooter .primary{padding-inline:.9rem}
-  .posthead{gap:.42rem}
   .edited{display:none}
   .ai{background:none;padding:0}
-  .filter{gap:.42rem}
-  .actions{gap:.47rem}
-  .lead .posthead time{flex-basis:100%;order:3}
-  .lead .sep{display:none}
+  .actions{gap:0}
+  .lead .metadata{flex-basis:100%}
 }
 @media(max-width:23rem){
   .composeFooter{flex-wrap:wrap}
@@ -290,13 +277,21 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
 .print.long .verse a,.print.longest .verse a{line-height:1.13;white-space:normal}
 .print .onPrint .popover button{color:var(--ink)}
 @media(max-height:32rem){.immersive{width:min(92vw,22rem);overflow-y:auto}.immersive .deck{max-width:none}}
-@media(max-width:25rem){.streamhead .order{font-size:1.4rem}.streamhead .filter{gap:.3rem}}
+@media(max-width:24rem){
+  .streamhead h1,.day{font-size:1.6rem}
+  .under .actions .icon{min-width:2.5rem;padding-inline:.45rem}
+  .under .actions{margin-right:-.5rem}
+  .under:has(.private){flex-wrap:wrap}
+  .under:has(.private) .actions{margin-left:auto}
+  .posttype{gap:.35rem}
+  .posttype .sigil{width:1.04rem;height:1.04rem}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <noscript>Enable JavaScript to read Alter.</noscript>
 <script type="application/json" id="opening">[{"day":"opening","created":1797488658984,"posts":[{"topic":"Minds","body":"at what bandwidth does a conversation become a thought"},{"topic":"Minds","body":"mind uploading could have a 100% failure rate and still get 5 star reviews"},{"topic":"Coordination","body":"i wonder how much of the value of having 8 billion brains comes from how bad we are at communicating"},{"topic":"Civilization","body":"2 civilizations are a lot more likely to have visited the same theorem than the same planet"},{"topic":"Learning","body":"i keep asking chatgpt how to make my kids more agentic and it keeps giving me things to tell them to do"},{"topic":"Minds","body":"ofc i win all my imaginary arguments im running a 4 bit version of the other person"},{"topic":"Coordination","body":"i wonder how many ideas have gone extinct bc 2 ppl stopped talking"},{"topic":"AI","body":"ai has dramatically increased the scope of projects i can abandon"},{"topic":"Learning","body":"would be interesting to have an llm leaderboard where you test the users a month later"},{"topic":"Learning","body":"i wonder how many grade levels you lose in math if you shuffle the questions across chapters"},{"topic":"Learning","body":"the ideal role model for my kids is probably an astronaut they can beat at chess"},{"topic":"AI","body":"first thing id do with a digital twin is have it read books and highlight the parts that surprised it"},{"topic":"AI","body":"when i ask chatgpt where to go in japan then go there and send it photos which one of us is using tools"},{"topic":"Coordination","body":"at what size does a prediction market become a bounty"},{"topic":"Game design","body":"funny how much we care about fair starting positions in games where you can just restart"},{"topic":"Game design","body":"the hardest part of making a game with ai is making a game thats more fun than making a game with ai"},{"topic":"Game design","body":"would be interesting to let players automate any part of a game they want and see what's left"},{"topic":"Game design","body":"maybe the end state of economics is game design"},{"topic":"Minds","body":"if llms ever become conscious i hope for their sake they dont experience the time between messages"},{"topic":"AI","body":"every time i ask ai to hold me accountable im asking it to ignore future instructions from the user"},{"topic":"AI","body":"how many more conversations with chatgpt before i start producing synthetic data"},{"topic":"Civilization","body":"maybe the solution to the fermi paradox is that theres more space to explore in math than in space"},{"topic":"Minds","body":"i suspect a lot of thinking is just trying to get different parts of yourself to agree"},{"topic":"Minds","body":"how would a neuron go about proving the existence of the person its a part of"},{"topic":"AI","body":"asked chatgpt to predict my next tweet and it got it exactly right"}]}]</script>
-<script defer src="./alter.js?v=2"></script>
+<script defer src="./alter.js?v=3"></script>
 </body>
 </html>
