@@ -1,5 +1,31 @@
 [
   {
+    "day": "2026-12-19",
+    "created": 1797639192884,
+    "posts": [
+      {
+        "topic": "Learning",
+        "body": "you know a word when its synonyms start to bother you"
+      },
+      {
+        "topic": "AI",
+        "body": "somewhere a trillion transistors are waiting for a mammal to decide if the blue feels off"
+      },
+      {
+        "topic": "Game design",
+        "body": "play the same map twice and a perfectly ordinary bridge is now the site of a historic betrayal"
+      },
+      {
+        "topic": "Coordination",
+        "body": "maybe you’re supposed to meet the right ppl a few years before they’re the right ppl"
+      },
+      {
+        "topic": "Information",
+        "body": "the most efficient summary of a murder mystery is an act of vandalism"
+      }
+    ]
+  },
+  {
     "day": "2026-12-18",
     "created": 1797553254368,
     "posts": [
