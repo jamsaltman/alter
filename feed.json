@@ -1,5 +1,31 @@
 [
   {
+    "day": "2026-12-20",
+    "created": 1797725865858,
+    "posts": [
+      {
+        "topic": "Music",
+        "body": "a song is software that runs on pianos and people"
+      },
+      {
+        "topic": "AI",
+        "body": "what happens to sexual selection when every peacock asks the same llm what peahens like"
+      },
+      {
+        "topic": "Game design",
+        "body": "end the tutorial the second the player has a bad idea of their own"
+      },
+      {
+        "topic": "Civilization",
+        "body": "how much of science do we owe to ppl who were one growth spurt away from professional basketball"
+      },
+      {
+        "topic": "Minds",
+        "body": "day 400 of the time loop. you have inside jokes with half the town.\n\nnobody else is in on them."
+      }
+    ]
+  },
+  {
     "day": "2026-12-19",
     "created": 1797639192884,
     "posts": [
