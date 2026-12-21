@@ -1,5 +1,31 @@
 [
   {
+    "day": "2026-12-21",
+    "created": 1797811670995,
+    "posts": [
+      {
+        "topic": "Civilization",
+        "body": "first contact goes well until they mention the prime between 7 and 11"
+      },
+      {
+        "topic": "Learning",
+        "body": "reread the same book every 5 years. the book is the control."
+      },
+      {
+        "topic": "AI",
+        "body": "put 6 ais in a group chat. how long before there’s a second group chat with 5"
+      },
+      {
+        "topic": "Music",
+        "body": "somewhere along the way you learned enough music theory to be lied to about when a song ends"
+      },
+      {
+        "topic": "Game design",
+        "body": "some single-player games are against a very specific person who has no idea they’re playing"
+      }
+    ]
+  },
+  {
     "day": "2026-12-20",
     "created": 1797725865858,
     "posts": [
