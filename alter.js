@@ -100,10 +100,11 @@ function AskAlter({post}){
   controller.current=request;didSend.current=true;follow.current=true
   setRunning(true);fail("");confirmClear(false);show("");setStage("Reading your reply…")
   const message={role:"user",content:text}
-  const system={role:"system",content:"You're an incisive editor discussing one joke or idea. The reader has already read the explanation. Add a new insight. Give your verdict first. Address their exact objection, even if it kills the joke. No praise, recaps, invented author motives or offers to help. Use at most 50 words. For a rewrite, give only the new line in lowercase. Quoted context follows.\nPost: "+JSON.stringify(original)+"\nReading: "+JSON.stringify(why||"")}
+  const system={role:"system",content:"You are a thoughtful editor. The reader is discussing an anonymous post with you. Answer their latest question directly and briefly. Distinguish literal meaning from analogy. Point out flaws honestly. Never claim to know the author's intent. If asked to rewrite, give just one new sentence."}
+  const intro=[system,{role:"user",content:"How do you interpret this post? "+JSON.stringify(original)},{role:"assistant",content:why||"What do you think?"}]
   let recent=chat.slice(-10)
   while(recent.length&&recent.reduce((n,m)=>n+m.content.length,0)>2400)recent=recent.slice(2)
-  const context=[system,...recent]
+  const context=[...intro,...recent]
   let reply="",session
   const progress=label=>{if(!signal.aborted)setStage(label)}
   try{
@@ -114,7 +115,7 @@ function AskAlter({post}){
     const engine=await startLocal(signal,progress)
     signal.throwIfAborted()
     progress("Reading your reply…")
-    const stream=await engine.createChatCompletion({messages:[...context,message],stream:true,cache_prompt:true,temperature:.48,max_tokens:155,abortSignal:signal,chat_template_kwargs:{enable_thinking:false}})
+    const stream=await engine.createChatCompletion({messages:[...context,message],stream:true,cache_prompt:true,temperature:.62,repeat_penalty:1.12,max_tokens:145,abortSignal:signal,chat_template_kwargs:{enable_thinking:false}})
     for await(const chunk of stream){
      signal.throwIfAborted()
      const part=chunk.choices?.[0]?.delta?.content
