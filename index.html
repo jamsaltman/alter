@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Five AI-generated thoughts a day.">
+<meta name="description" content="Up to five AI-generated thoughts a day.">
 <title>Alter</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
 <script>try{if(localStorage.getItem("alter-theme")==="dark")document.documentElement.classList.add('dark')}catch{}</script>
@@ -292,13 +292,27 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
  .journal .actions>.icon{transition:opacity .12s ease,background .12s ease,color .12s ease}
 }
 @media(prefers-reduced-motion:reduce){.journal .actions>.icon{transition:none}}
+.journal .entry{grid-template-columns:minmax(0,1fr) 13.75rem;gap:1.5rem}
+.actions .why{font:italic 1.12rem var(--serif);padding:0 .35rem;min-width:3rem;border-radius:.45rem}
+.discussion{display:grid;gap:1rem;min-width:0}
+.discussion blockquote{font:1.32rem/1.45 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 .3rem}
+.discussion textarea{display:block;width:100%;padding:.75rem;resize:vertical;line-height:1.4;border:1px solid var(--light);border-radius:.4rem;background:var(--tint);font-size:1.125rem}
+.angles,.discussButtons{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.angles button,.discussButtons button,.discussion p{font-size:1rem}
+.angles button{min-height:2.5rem;padding:0 .75rem;border-radius:1.3rem;border:1px solid var(--light)}
+.angles button[aria-pressed=true]{background:var(--ink);color:var(--inverse)}
+.discussButtons{justify-content:space-between}
+.discussButtons button{min-height:2.75rem}
+.discussButtons button:first-child,.discussion p{color:var(--dim)}
+.discussButtons button:first-child:hover{color:var(--ember)}
+@media(max-width:30rem){.discussion{gap:.8rem}.discussion blockquote{font-size:1.19rem}.angles button{padding-inline:.6rem}.discussButtons .primary{padding-inline:.8rem}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <noscript>Enable JavaScript to read Alter.</noscript>
 <script type="application/json" id="opening">[{"day":"opening","created":1797488658984,"posts":[{"topic":"Minds","body":"at what bandwidth does a conversation become a thought"},{"topic":"Minds","body":"mind uploading could have a 100% failure rate and still get 5 star reviews"},{"topic":"Coordination","body":"i wonder how much of the value of having 8 billion brains comes from how bad we are at communicating"},{"topic":"Civilization","body":"2 civilizations are a lot more likely to have visited the same theorem than the same planet"},{"topic":"Learning","body":"i keep asking chatgpt how to make my kids more agentic and it keeps giving me things to tell them to do"},{"topic":"Minds","body":"ofc i win all my imaginary arguments im running a 4 bit version of the other person"},{"topic":"Coordination","body":"i wonder how many ideas have gone extinct bc 2 ppl stopped talking"},{"topic":"AI","body":"ai has dramatically increased the scope of projects i can abandon"},{"topic":"Learning","body":"would be interesting to have an llm leaderboard where you test the users a month later"},{"topic":"Learning","body":"i wonder how many grade levels you lose in math if you shuffle the questions across chapters"},{"topic":"Learning","body":"the ideal role model for my kids is probably an astronaut they can beat at chess"},{"topic":"AI","body":"first thing id do with a digital twin is have it read books and highlight the parts that surprised it"},{"topic":"AI","body":"when i ask chatgpt where to go in japan then go there and send it photos which one of us is using tools"},{"topic":"Coordination","body":"at what size does a prediction market become a bounty"},{"topic":"Game design","body":"funny how much we care about fair starting positions in games where you can just restart"},{"topic":"Game design","body":"the hardest part of making a game with ai is making a game thats more fun than making a game with ai"},{"topic":"Game design","body":"would be interesting to let players automate any part of a game they want and see what's left"},{"topic":"Game design","body":"maybe the end state of economics is game design"},{"topic":"Minds","body":"if llms ever become conscious i hope for their sake they dont experience the time between messages"},{"topic":"AI","body":"every time i ask ai to hold me accountable im asking it to ignore future instructions from the user"},{"topic":"AI","body":"how many more conversations with chatgpt before i start producing synthetic data"},{"topic":"Civilization","body":"maybe the solution to the fermi paradox is that theres more space to explore in math than in space"},{"topic":"Minds","body":"i suspect a lot of thinking is just trying to get different parts of yourself to agree"},{"topic":"Minds","body":"how would a neuron go about proving the existence of the person its a part of"},{"topic":"AI","body":"asked chatgpt to predict my next tweet and it got it exactly right"}]}]</script>
-<script defer src="./alter.js?v=9"></script>
+<script defer src="./alter.js?v=10"></script>
 </body>
 </html>
 
