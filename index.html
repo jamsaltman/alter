@@ -228,12 +228,83 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
 }
 @media(max-height:28rem){.inkscape{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Alter · reading spread */
+:root{--paper:#faf9f4;--ink:#232723;--dim:#62645e;--light:#d9dad2;--accent:#24726b;--bar:5.75rem;--spread:min(88%,74rem);--measure:min(88%,44rem)}
+.mast,.reading .mast{width:var(--spread);border-bottom:1px solid var(--light)}
+.wordmark{font:normal 2.1rem/1 var(--serif);letter-spacing:-.06em;gap:.5rem}
+.wordmark svg:first-child{width:1.85rem;height:1.85rem;color:#cc502d}
+.mast nav{display:flex;align-items:center;gap:clamp(1rem,3vw,3rem);font-size:1rem;color:var(--dim)}
+.mast nav button{min-height:44px;position:relative}
+.mast nav button:hover,.mast nav button[aria-current]{color:var(--ink)}
+.mast nav button[aria-current]:after{content:"";position:absolute;bottom:3px;height:2px;background:#cc502d;left:0;right:0}
+.page{width:var(--spread);margin:auto;justify-content:center;align-items:center;padding-block:3rem 5rem}
+.leaf,.foot{width:100%;margin:0;padding:0}
+.passage{min-height:0}
+.printline{display:flex;flex-direction:column;gap:1.6rem}
+.folio,.position{color:var(--dim);font:400 1rem/1.5 system-ui,sans-serif;letter-spacing:.01em}
+.position{font-variant-numeric:tabular-nums;text-align:center;min-width:4.1rem}
+.line{font-size:calc(var(--type) + .5rem);line-height:1.39;letter-spacing:-.018em;text-wrap:pretty}
+.foot{margin-top:2.7rem;border-top:1px solid var(--light);padding-top:1rem}
+.foot .actions{gap:.5rem}
+.foot .icon>svg{width:1.37rem;height:1.37rem}
+.foot .turn .icon>svg{width:1.52rem;height:1.52rem}
+.inkscape{width:100%;margin:0;aspect-ratio:960/1060}
+.popover,.box,.search{border-radius:.48rem}
+.single{width:min(88%,60rem);max-width:60rem}
+.thread{width:var(--measure)}
+.single:not(.thread) .entry:hover{color:var(--accent)}
+.search{background:transparent;border-radius:0;border-width:0 0 1px;padding-inline:0}
+.search input{min-width:0}
+@media(min-width:56rem){
+ .page{--plate:min(42%,52svh,31rem);--gap:clamp(3rem,7vw,7rem);display:grid;grid-template-columns:var(--plate) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:var(--gap);padding-inline:2%}
+ .leaf,.passage,.printline{display:contents}
+ .inkscape{grid-area:1/1/5/2;align-self:center;animation:arrive .3s}
+ .folio{grid-area:2/2;align-self:start;margin-bottom:1.7rem}
+ .line{grid-area:3/2;animation:arrive .25s;max-width:31rem}
+ .foot{grid-area:4/2;align-self:start;max-width:31rem}
+ .page:not(:has(.inkscape)){display:flex;max-width:34rem;align-items:stretch}
+ .page:not(:has(.inkscape)) .foot{align-self:stretch}
+ .single:not(.thread){width:min(88%,60rem);padding-top:4rem}
+ .single:not(.thread) .stream{display:grid;grid-template-columns:14rem 1fr;column-gap:3rem}
+ .stream>*{grid-column:2}
+ .stream .subhead,.stream .day{grid-column:1}
+ .stream .day{height:0;padding:0;transform:translateY(1.35rem);overflow:visible}
+ .stream .day+.entry{margin-top:-1px}
+ .stream .subhead{margin:0}
+ .stream .day~.entry{grid-column:2}
+ .stream .search{margin-bottom:1.6rem}
+ .stream .subhead{align-self:start}
+}
+@media(max-width:55.99rem){
+ :root{--bar:4.5rem;--spread:min(90%,42rem)}
+ .page{padding-block:2rem 3rem;max-width:30rem}
+ .inkscape{width:min(100%,32svh);align-self:center}
+ .printline{gap:1.15rem}
+ .line{font-size:calc(var(--type) + .15rem)}
+ .foot{margin-top:1.75rem;flex-wrap:wrap}
+ .foot .actions,.turn{gap:0}
+ .single{width:var(--spread)}
+ .mast nav{gap:1rem}
+ .mast nav button:nth-last-child(2){display:none}
+ .wordmark{font-size:1.55rem;gap:.32rem}
+ .wordmark svg:first-child{width:1.4rem;height:1.4rem}
+ .mast nav .icon{width:2rem}
+ .mast nav button:first-child:not(:only-child):nth-last-child(5)~button:not(.icon){display:none}
+ .position{min-width:3.7rem}
+}
+@media(max-width:23rem){.mast nav{gap:.6rem}.wordmark svg:first-child{display:none}.foot .actions{margin:0}.turn{margin-left:auto}}
+@media(min-width:56rem){
+ .stream .category{font-size:1.69rem;gap:.4rem;justify-content:flex-start;text-align:left}
+ .page{grid-template-rows:1fr auto auto minmax(6.7rem,1fr)}
+ .page:not(:has(.inkscape)) .line{max-width:none}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <noscript>Enable JavaScript to read Alter.</noscript>
 <script type="application/json" id="opening">[{"day":"opening","created":1797488658984,"posts":[{"topic":"Minds","body":"at what bandwidth does a conversation become a thought"},{"topic":"Minds","body":"mind uploading could have a 100% failure rate and still get 5 star reviews"},{"topic":"Coordination","body":"i wonder how much of the value of having 8 billion brains comes from how bad we are at communicating"},{"topic":"Civilization","body":"2 civilizations are a lot more likely to have visited the same theorem than the same planet"},{"topic":"Learning","body":"i keep asking chatgpt how to make my kids more agentic and it keeps giving me things to tell them to do"},{"topic":"Minds","body":"ofc i win all my imaginary arguments im running a 4 bit version of the other person"},{"topic":"Coordination","body":"i wonder how many ideas have gone extinct bc 2 ppl stopped talking"},{"topic":"AI","body":"ai has dramatically increased the scope of projects i can abandon"},{"topic":"Learning","body":"would be interesting to have an llm leaderboard where you test the users a month later"},{"topic":"Learning","body":"i wonder how many grade levels you lose in math if you shuffle the questions across chapters"},{"topic":"Learning","body":"the ideal role model for my kids is probably an astronaut they can beat at chess"},{"topic":"AI","body":"first thing id do with a digital twin is have it read books and highlight the parts that surprised it"},{"topic":"AI","body":"when i ask chatgpt where to go in japan then go there and send it photos which one of us is using tools"},{"topic":"Coordination","body":"at what size does a prediction market become a bounty"},{"topic":"Game design","body":"funny how much we care about fair starting positions in games where you can just restart"},{"topic":"Game design","body":"the hardest part of making a game with ai is making a game thats more fun than making a game with ai"},{"topic":"Game design","body":"would be interesting to let players automate any part of a game they want and see what's left"},{"topic":"Game design","body":"maybe the end state of economics is game design"},{"topic":"Minds","body":"if llms ever become conscious i hope for their sake they dont experience the time between messages"},{"topic":"AI","body":"every time i ask ai to hold me accountable im asking it to ignore future instructions from the user"},{"topic":"AI","body":"how many more conversations with chatgpt before i start producing synthetic data"},{"topic":"Civilization","body":"maybe the solution to the fermi paradox is that theres more space to explore in math than in space"},{"topic":"Minds","body":"i suspect a lot of thinking is just trying to get different parts of yourself to agree"},{"topic":"Minds","body":"how would a neuron go about proving the existence of the person its a part of"},{"topic":"AI","body":"asked chatgpt to predict my next tweet and it got it exactly right"}]}]</script>
-<script defer src="./alter.js?v=5"></script>
+<script defer src="./alter.js?v=6"></script>
 </body>
 </html>
+
