@@ -76,7 +76,6 @@ h2{font-size:1.46rem}
 .leaf{margin:auto;width:var(--measure);padding:1.25rem 0 min(5svh,2.7rem)}
 .passage{min-height:min(4.6em,32svh);font-size:var(--type)}
 .printline{animation:arrive .18s ease-out}
-.inkscape{display:block;width:7.5rem;height:auto;margin:0 0 1.65rem -.55rem}
 .line,.lead .thought{font:400 var(--type)/1.52 var(--serif);letter-spacing:-.007em;white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty;color:var(--ink);margin:0}
 .line,.lead .thought{text-wrap:balance}
 .line a{color:inherit;-webkit-tap-highlight-color:transparent}
@@ -218,7 +217,6 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
 @media(max-height:38rem){
   :root{--bar:3.8rem}
   .leaf{padding:.8rem 0}
-  .inkscape{width:6rem;margin-bottom:.95rem}
   .foot{padding:.4rem 0 calc(.65rem + env(safe-area-inset-bottom))}
   .immersive{width:min(90vw,22rem)}
 }
@@ -248,7 +246,6 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
 .foot .actions{gap:.5rem}
 .foot .icon>svg{width:1.37rem;height:1.37rem}
 .foot .turn .icon>svg{width:1.52rem;height:1.52rem}
-.inkscape{width:100%;margin:0;aspect-ratio:960/1060}
 .popover,.box,.search{border-radius:.48rem}
 .single{width:min(88%,60rem);max-width:60rem}
 .thread{width:var(--measure)}
@@ -256,14 +253,12 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
 .search{background:transparent;border-radius:0;border-width:0 0 1px;padding-inline:0}
 .search input{min-width:0}
 @media(min-width:56rem){
- .page{--plate:min(42%,52svh,31rem);--gap:clamp(3rem,7vw,7rem);display:grid;grid-template-columns:var(--plate) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:var(--gap);padding-inline:2%}
- .leaf,.passage,.printline{display:contents}
- .inkscape{grid-area:1/1/5/2;align-self:center;animation:arrive .3s}
- .folio{grid-area:2/2;align-self:start;margin-bottom:1.7rem}
- .line{grid-area:3/2;animation:arrive .25s;max-width:31rem}
- .foot{grid-area:4/2;align-self:start;max-width:31rem}
- .page:not(:has(.inkscape)){display:flex;max-width:34rem;align-items:stretch}
- .page:not(:has(.inkscape)) .foot{align-self:stretch}
+ .page{max-width:60rem;display:grid;grid-template-columns:14rem minmax(0,1fr);column-gap:3rem;align-content:center;padding-block:4rem 12svh}
+ .leaf,.passage{grid-column:1/-1;width:100%}
+ .printline{display:grid;grid-template-columns:14rem minmax(0,1fr);gap:3rem;align-items:baseline}
+ .folio{border-top:2px solid currentColor;width:fit-content;padding-top:1rem}
+ .line{text-wrap:balance;line-height:1.46;letter-spacing:-.012em}
+ .foot{grid-column:2;margin-top:3rem}
  .single:not(.thread){width:min(88%,60rem);padding-top:4rem}
  .single:not(.thread) .stream{display:grid;grid-template-columns:14rem 1fr;column-gap:3rem}
  .stream>*{grid-column:2}
@@ -278,7 +273,6 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
 @media(max-width:55.99rem){
  :root{--bar:4.5rem;--spread:min(90%,42rem)}
  .page{padding-block:2rem 3rem;max-width:30rem}
- .inkscape{width:min(100%,32svh);align-self:center}
  .printline{gap:1.15rem}
  .line{font-size:calc(var(--type) + .15rem)}
  .foot{margin-top:1.75rem;flex-wrap:wrap}
@@ -295,8 +289,6 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
 @media(max-width:23rem){.mast nav{gap:.6rem}.wordmark svg:first-child{display:none}.foot .actions{margin:0}.turn{margin-left:auto}}
 @media(min-width:56rem){
  .stream .category{font-size:1.69rem;gap:.4rem;justify-content:flex-start;text-align:left}
- .page{grid-template-rows:1fr auto auto minmax(6.7rem,1fr)}
- .page:not(:has(.inkscape)) .line{max-width:none}
 }
 </style>
 </head>
@@ -304,7 +296,7 @@ kbd{font-family:inherit;font-size:1rem;border:1px solid var(--light);border-radi
 <div id="app"></div>
 <noscript>Enable JavaScript to read Alter.</noscript>
 <script type="application/json" id="opening">[{"day":"opening","created":1797488658984,"posts":[{"topic":"Minds","body":"at what bandwidth does a conversation become a thought"},{"topic":"Minds","body":"mind uploading could have a 100% failure rate and still get 5 star reviews"},{"topic":"Coordination","body":"i wonder how much of the value of having 8 billion brains comes from how bad we are at communicating"},{"topic":"Civilization","body":"2 civilizations are a lot more likely to have visited the same theorem than the same planet"},{"topic":"Learning","body":"i keep asking chatgpt how to make my kids more agentic and it keeps giving me things to tell them to do"},{"topic":"Minds","body":"ofc i win all my imaginary arguments im running a 4 bit version of the other person"},{"topic":"Coordination","body":"i wonder how many ideas have gone extinct bc 2 ppl stopped talking"},{"topic":"AI","body":"ai has dramatically increased the scope of projects i can abandon"},{"topic":"Learning","body":"would be interesting to have an llm leaderboard where you test the users a month later"},{"topic":"Learning","body":"i wonder how many grade levels you lose in math if you shuffle the questions across chapters"},{"topic":"Learning","body":"the ideal role model for my kids is probably an astronaut they can beat at chess"},{"topic":"AI","body":"first thing id do with a digital twin is have it read books and highlight the parts that surprised it"},{"topic":"AI","body":"when i ask chatgpt where to go in japan then go there and send it photos which one of us is using tools"},{"topic":"Coordination","body":"at what size does a prediction market become a bounty"},{"topic":"Game design","body":"funny how much we care about fair starting positions in games where you can just restart"},{"topic":"Game design","body":"the hardest part of making a game with ai is making a game thats more fun than making a game with ai"},{"topic":"Game design","body":"would be interesting to let players automate any part of a game they want and see what's left"},{"topic":"Game design","body":"maybe the end state of economics is game design"},{"topic":"Minds","body":"if llms ever become conscious i hope for their sake they dont experience the time between messages"},{"topic":"AI","body":"every time i ask ai to hold me accountable im asking it to ignore future instructions from the user"},{"topic":"AI","body":"how many more conversations with chatgpt before i start producing synthetic data"},{"topic":"Civilization","body":"maybe the solution to the fermi paradox is that theres more space to explore in math than in space"},{"topic":"Minds","body":"i suspect a lot of thinking is just trying to get different parts of yourself to agree"},{"topic":"Minds","body":"how would a neuron go about proving the existence of the person its a part of"},{"topic":"AI","body":"asked chatgpt to predict my next tweet and it got it exactly right"}]}]</script>
-<script defer src="./alter.js?v=6"></script>
+<script defer src="./alter.js?v=7"></script>
 </body>
 </html>
 
